@@ -73,7 +73,7 @@ public class PerfilFragment extends Fragment {
     private void carregarDadosDoServidor(String token, int id){
         ApiService api = RetroFitClient.getApiService();
 
-        String authHeader = "Bearer" + token;
+        String authHeader = "Bearer " + token;
 
         api.obterPerfil(authHeader, id).enqueue(new Callback<Supervisor>() {
             @Override
