@@ -1,27 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:layout_width="match_parent"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_item_rota"
-    android:layout_margin="8dp"
-    android:gravity="center_vertical">
+    android:layout_width="match_parent"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@android:color/white"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp">
 
-    <TextView
-        android:id="@+id/txtSetor"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:text="Setor"
-        android:textSize="22sp"
-        android:fontFamily="@font/roboto_regular"
-        />
+        android:orientation="horizontal"
+        android:background="@drawable/bg_item_rota"
+        android:padding="16dp"
+        android:gravity="center_vertical">
 
-    <ImageView
-        android:id="@+id/imgNFC"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:src="@drawable/ic_rota_nfc"/>
+        <TextView
+            android:id="@+id/txtSetor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Setor"
+            android:textColor="#212121"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto_regular"
+            />
 
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icone_nfc"
+            android:padding="8dp">
 
-</LinearLayout>
+            <ImageView
+                android:id="@+id/imgNFC"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_rota_nfc" />
+
+        </FrameLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

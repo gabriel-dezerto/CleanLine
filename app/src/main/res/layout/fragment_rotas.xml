@@ -16,23 +16,25 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Rota do Dia"
-            android:textSize="36sp"
+            android:textSize="26sp"
+            android:textColor="#212121"
             android:textStyle="bold"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/roboto_bold"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:fontFamily="@font/roboto_bold"
             app:layout_constraintStart_toStartOf="parent"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerRotas"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="16dp"
+            android:clipToPadding="false"
+            android:fontFamily="@font/roboto_regular"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:fontFamily="@font/roboto_regular"
             app:layout_constraintTop_toBottomOf="@id/txtRota"/>
 
 
