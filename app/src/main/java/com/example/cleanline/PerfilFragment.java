@@ -50,9 +50,10 @@ public class PerfilFragment extends Fragment {
 
         SharedPreferences pref = requireActivity().getSharedPreferences("CLEAN_LINE", Context.MODE_PRIVATE);
         int idSuper = pref.getInt("supervisor_id", -1);
+        String token = pref.getString("auth_token", "");
 
         if (idSuper != -1) {
-            carregarDadosDoServidor(idSuper);
+            carregarDadosDoServidor(token, idSuper);
         } else {
             Toast.makeText(getContext(), "Supervisor não identificado localmente.", Toast.LENGTH_SHORT).show();
         }
@@ -69,9 +70,12 @@ public class PerfilFragment extends Fragment {
         });
     }
 
-    private void carregarDadosDoServidor(int id){
+    private void carregarDadosDoServidor(String token, int id){
         ApiService api = RetroFitClient.getApiService();
-        api.obterPerfil(id).enqueue(new Callback<Supervisor>() {
+
+        String authHeader = "Bearer" + token;
+
+        api.obterPerfil(authHeader, id).enqueue(new Callback<Supervisor>() {
             @Override
             public void onResponse(Call<Supervisor> call, Response<Supervisor> response) {
                 if (response.isSuccessful() && response.body() != null){

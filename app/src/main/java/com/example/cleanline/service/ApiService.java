@@ -12,6 +12,7 @@ import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
@@ -23,7 +24,7 @@ public interface ApiService {
     Call<Supervisor> login(@Body LoginRequest loginRequest);
 
     @GET("api/supervisor/{id}")
-    Call<Supervisor> obterPerfil(@Path("id") int idSupervisor);
+    Call<Supervisor> obterPerfil(@Header("Authorization") String token, @Path("id") int id);
 
     @Multipart
     @POST("api/vistoria")
