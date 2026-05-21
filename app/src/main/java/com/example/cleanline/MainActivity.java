@@ -83,9 +83,13 @@ public class MainActivity extends AppCompatActivity {
             public void onResponse(Call<Supervisor> call, Response<Supervisor> response) {
                 if (response.isSuccessful() && response.body() != null){
                     int idSupervisor = response.body().getId();
+                    String token = response.body().getToken();
 
                     SharedPreferences pref = getSharedPreferences("CLEAN_LINE", Context.MODE_PRIVATE);
-                    pref.edit().putInt("supervisor_id", idSupervisor).apply();
+                    SharedPreferences.Editor editor = pref.edit();
+                    editor.putInt("supervisor_id", idSupervisor);
+                    editor.putString("auth_token", token);
+                    editor.apply();
 
                     Intent intent = new Intent(MainActivity.this, HomeActivity.class);
                     startActivity(intent);
