@@ -22,11 +22,14 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgFotoFuncionario"
-                android:layout_width="200dp"
-                android:layout_height="200dp"
-                android:src="@drawable/ic_perfil" />
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_marginBottom="12dp"
+                android:src="@drawable/ic_perfil"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ImagemCircular" />
 
             <TextView
                 android:id="@+id/tvPerfilNome"

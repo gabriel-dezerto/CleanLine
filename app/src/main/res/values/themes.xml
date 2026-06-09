@@ -9,4 +9,8 @@
         <item name="useMaterialThemeColors">false</item>
     </style>
 
+    <style name="ImagemCircular" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+
 </resources>

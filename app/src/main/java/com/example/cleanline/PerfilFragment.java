@@ -83,8 +83,8 @@ public class PerfilFragment extends Fragment {
 
                     tvNome.setText(supervisor.getNome());
                     tvEmail.setText(supervisor.getEmail());
-                    tvTelefone.setText(supervisor.getTel());
-                    tvCPF.setText(supervisor.getCPF());
+                    tvTelefone.setText(formatarTelefone(supervisor.getTel()));
+                    tvCPF.setText(formatarCPF(supervisor.getCPF()));
                     tvCidade.setText(supervisor.getCidade());
                     tvEstado.setText(supervisor.getEstado());
                     tvBairro.setText(supervisor.getBairro());
@@ -101,5 +101,34 @@ public class PerfilFragment extends Fragment {
                 Toast.makeText(getContext(), "Falha de conexão: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private String formatarTelefone(String tel){
+        if (tel == null) return "";
+
+        tel = tel.replace("\\s+", "");
+
+        if (tel.length() == 11){
+            return "(" + tel.substring(0, 2) + ")" +
+                    tel.substring(2, 6) + "-" +
+                    tel.substring(6, 10);
+        }
+
+        return tel;
+    }
+
+    private String formatarCPF(String cpf){
+        if (cpf == null) return "";
+
+        cpf = cpf.trim();
+
+        if (cpf.length() != 11){
+            return cpf;
+        }
+
+        return cpf.substring(0, 3) + "." +
+                cpf.substring(3, 6) + "." +
+                cpf.substring(6, 9) + "-" +
+                cpf.substring(9, 11);
     }
 }
