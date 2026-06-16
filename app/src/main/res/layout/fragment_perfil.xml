@@ -27,7 +27,7 @@
                 android:layout_width="160dp"
                 android:layout_height="160dp"
                 android:layout_marginBottom="12dp"
-                android:src="@drawable/ic_perfil"
+                android:src="@drawable/foto_estevao"
                 android:scaleType="centerCrop"
                 app:shapeAppearanceOverlay="@style/ImagemCircular" />
 
